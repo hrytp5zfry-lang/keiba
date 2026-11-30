@@ -3,37 +3,112 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>重賞予想</title>
+<title>重賞予想 AI</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap');
 *{box-sizing:border-box;margin:0;padding:0;}
-body{background:#0f0f0f;color:#e0e0e0;font-family:'Hiragino Kaku Gothic ProN',Meiryo,sans-serif;padding:20px;}
-h1{font-size:1.6rem;color:#f0c040;margin-bottom:24px;border-bottom:2px solid #333;padding-bottom:12px;}
-.race{background:#1a1a1a;border-radius:12px;padding:20px;margin-bottom:28px;border:1px solid #2a2a2a;}
-.race-header{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;}
-.race-name{font-size:1.3rem;font-weight:bold;color:#fff;}
-.grade-badge{padding:3px 10px;border-radius:6px;font-size:.85rem;font-weight:bold;}
-.G1{background:#d4af37;color:#000;}
-.G2{background:#888;color:#fff;}
-.G3{background:#8b4513;color:#fff;}
-.race-meta{color:#888;font-size:.85rem;display:flex;gap:12px;flex-wrap:wrap;}
-.horses{width:100%;border-collapse:collapse;margin-bottom:16px;}
-.horses th{background:#222;padding:8px 12px;text-align:left;font-size:.8rem;color:#888;border-bottom:1px solid #333;}
-.horses td{padding:9px 12px;border-bottom:1px solid #1e1e1e;font-size:.9rem;}
-.rank-1{background:#2a2200;}
-.rank-2{background:#1a1a00;}
-.rank-3{background:#111a00;}
-.ana-badge{background:#e74c3c;color:#fff;padding:2px 6px;border-radius:4px;font-size:.75rem;margin-left:6px;}
-.score-bar{display:inline-block;background:#4fc3f7;height:8px;border-radius:4px;vertical-align:middle;margin-right:6px;}
-.bets{display:flex;gap:10px;flex-wrap:wrap;}
-.bet{background:#1e2a1e;border:1px solid #2a4a2a;border-radius:8px;padding:10px 14px;}
-.bet-type{font-size:.8rem;color:#4fc3f7;margin-bottom:4px;}
-.bet-horses{font-weight:bold;color:#90ee90;}
-.bet-reason{font-size:.75rem;color:#666;margin-top:3px;}
-.updated{color:#555;font-size:.8rem;margin-top:20px;}
+body{
+  background:linear-gradient(135deg,#0a0e1a 0%,#121828 50%,#0a0e1a 100%);
+  background-attachment:fixed;
+  color:#e0e0e0;
+  font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',Meiryo,sans-serif;
+  padding:20px;
+  min-height:100vh;
+}
+h1{
+  font-family:'Orbitron',sans-serif;
+  font-size:2rem;
+  font-weight:900;
+  background:linear-gradient(90deg,#ffd700 0%,#ff6b00 50%,#ff1744 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  margin-bottom:28px;
+  text-shadow:0 0 30px rgba(255,180,0,.3);
+  letter-spacing:2px;
+  text-align:center;
+}
+h1::before{content:'🏇 ';color:#f0c040;-webkit-text-fill-color:initial;}
+.race{
+  background:linear-gradient(180deg,rgba(26,30,46,.95) 0%,rgba(18,22,38,.95) 100%);
+  backdrop-filter:blur(10px);
+  border-radius:16px;
+  padding:24px;
+  margin-bottom:32px;
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:0 10px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.05);
+  position:relative;
+  overflow:hidden;
+}
+.race::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,transparent,#4fc3f7,transparent);
+  animation:scan 3s linear infinite;
+}
+@keyframes scan{0%{transform:translateX(-100%);}100%{transform:translateX(100%);}}
+.race-header{display:flex;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.08);}
+.race-name{
+  font-size:1.5rem;font-weight:700;color:#fff;
+  text-shadow:0 0 10px rgba(79,195,247,.3);
+}
+.grade-badge{
+  padding:6px 14px;border-radius:20px;font-size:.85rem;font-weight:700;
+  font-family:'Orbitron',sans-serif;letter-spacing:1px;
+  box-shadow:0 2px 10px rgba(0,0,0,.3);
+}
+.G1{background:linear-gradient(135deg,#ffd700,#ff8c00);color:#000;box-shadow:0 0 20px rgba(255,215,0,.5);}
+.G2{background:linear-gradient(135deg,#c0c0c0,#808080);color:#000;}
+.G3{background:linear-gradient(135deg,#cd7f32,#8b4513);color:#fff;}
+.race-meta{color:#8a8fa5;font-size:.85rem;display:flex;gap:16px;flex-wrap:wrap;margin-top:4px;}
+.race-meta span{display:flex;align-items:center;gap:4px;}
+.horses{width:100%;border-collapse:separate;border-spacing:0;margin-bottom:18px;}
+.horses th{
+  background:linear-gradient(180deg,rgba(40,48,70,.8),rgba(30,36,55,.8));
+  padding:10px 12px;text-align:left;font-size:.75rem;color:#8a8fa5;
+  border-bottom:2px solid rgba(79,195,247,.3);
+  text-transform:uppercase;letter-spacing:1px;font-weight:600;
+}
+.horses td{padding:12px;border-bottom:1px solid rgba(255,255,255,.04);font-size:.9rem;transition:background .2s;}
+.horses tr:hover td{background:rgba(79,195,247,.05);}
+.rank-1 td{background:linear-gradient(90deg,rgba(255,215,0,.12) 0%,transparent 100%);border-left:3px solid #ffd700;}
+.rank-2 td{background:linear-gradient(90deg,rgba(192,192,192,.1) 0%,transparent 100%);border-left:3px solid #c0c0c0;}
+.rank-3 td{background:linear-gradient(90deg,rgba(205,127,50,.1) 0%,transparent 100%);border-left:3px solid #cd7f32;}
+.rank-badge{
+  display:inline-block;width:28px;height:28px;line-height:28px;text-align:center;
+  border-radius:50%;font-weight:700;font-family:'Orbitron',sans-serif;font-size:.85rem;
+}
+.rank-badge.r1{background:linear-gradient(135deg,#ffd700,#ff8c00);color:#000;box-shadow:0 0 15px rgba(255,215,0,.6);}
+.rank-badge.r2{background:linear-gradient(135deg,#e0e0e0,#808080);color:#000;}
+.rank-badge.r3{background:linear-gradient(135deg,#cd7f32,#8b4513);color:#fff;}
+.rank-badge.r{background:rgba(60,70,90,.6);color:#aaa;}
+.horse-name{font-weight:600;color:#fff;font-size:.95rem;}
+.jockey{color:#8a8fa5;font-size:.85rem;}
+.score-bar{
+  display:inline-block;height:6px;border-radius:3px;vertical-align:middle;margin-right:8px;
+  background:linear-gradient(90deg,#4fc3f7,#2196f3);
+  box-shadow:0 0 10px rgba(79,195,247,.5);
+}
+.score-text{font-family:'Orbitron',sans-serif;font-weight:700;color:#4fc3f7;}
+.odds{font-family:'Orbitron',sans-serif;color:#ff9090;font-weight:600;}
+.ev-plus{color:#4caf50;font-weight:700;}
+.ev-plus-high{color:#8bc34a;font-weight:700;text-shadow:0 0 8px rgba(139,195,74,.5);}
+.ev-minus{color:#ef5350;}
+.ev-neutral{color:#888;}
+.bets{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;}
+.bet{
+  background:linear-gradient(135deg,rgba(76,175,80,.15),rgba(27,94,32,.15));
+  border:1px solid rgba(76,175,80,.3);
+  border-radius:12px;padding:12px 16px;min-width:180px;
+  box-shadow:0 2px 10px rgba(0,0,0,.2);
+}
+.bet-type{font-family:'Orbitron',sans-serif;font-size:.75rem;color:#81c784;margin-bottom:6px;letter-spacing:1px;}
+.bet-horses{font-weight:700;color:#c8e6c9;font-size:.95rem;}
+.bet-reason{font-size:.75rem;color:#889988;margin-top:4px;}
+.updated{color:#444;font-size:.75rem;margin-top:30px;text-align:center;letter-spacing:1px;}
 </style>
 </head>
 <body>
-<h1>🏇 重賞予想レポート</h1>
+<h1>重賞予想 AI</h1>
 
 <div class="race">
   <div class="race-header">
@@ -53,214 +128,214 @@ h1{font-size:1.6rem;color:#f0c040;margin-bottom:24px;border-bottom:2px solid #33
       <th>複勝確率</th><th>単勝オッズ</th><th>推定複勝</th><th>期待値</th>
     </tr>
     <tr class="rank-1">
-      <td>1</td>
+      <td><span class="rank-badge r1">1</span></td>
       <td>-</td>
-      <td>ホーエリート</td>
-      <td>戸崎圭</td>
+      <td><span class="horse-name">ホーエリート</span></td>
+      <td><span class="jockey">戸崎圭</span></td>
       <td>牝5</td>
       <td>56.0kg</td>
-      <td><span class="score-bar" style="width:120px"></span>80.4%</td>
-      <td>2.7</td>
+      <td><span class="score-bar" style="width:120px"></span><span class="score-text">80.4%</span></td>
+      <td><span class="odds">2.7</span></td>
       <td>1.0倍</td>
-      <td style="color:#888;font-weight:bold">-20%</td>
+      <td class="ev-neutral">-20%</td>
     </tr>
     <tr class="rank-2">
-      <td>2</td>
+      <td><span class="rank-badge r2">2</span></td>
       <td>-</td>
-      <td>コーチェラバレー</td>
-      <td>横山和</td>
+      <td><span class="horse-name">コーチェラバレー</span></td>
+      <td><span class="jockey">横山和</span></td>
       <td>牡4</td>
       <td>57.0kg</td>
-      <td><span class="score-bar" style="width:103px"></span>69.3%<span style="color:#555;font-size:.75rem"> (-11.1%)</span></td>
-      <td>6.1</td>
+      <td><span class="score-bar" style="width:103px"></span><span class="score-text">69.3%</span><span style="color:#555;font-size:.75rem"> (-11.1%)</span></td>
+      <td><span class="odds">6.1</span></td>
       <td>1.9倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+32%</td>
+      <td class="ev-plus">+32%</td>
     </tr>
     <tr class="rank-3">
-      <td>3</td>
+      <td><span class="rank-badge r3">3</span></td>
       <td>-</td>
-      <td>ショウナンラプンタ</td>
-      <td>プーシャ</td>
+      <td><span class="horse-name">ショウナンラプンタ</span></td>
+      <td><span class="jockey">プーシャ</span></td>
       <td>牡5</td>
       <td>57.0kg</td>
-      <td><span class="score-bar" style="width:98px"></span>65.7%<span style="color:#555;font-size:.75rem"> (-3.6%)</span></td>
-      <td>5.6</td>
+      <td><span class="score-bar" style="width:98px"></span><span class="score-text">65.7%</span><span style="color:#555;font-size:.75rem"> (-3.6%)</span></td>
+      <td><span class="odds">5.6</span></td>
       <td>1.8倍</td>
-      <td style="color:#90ee90;font-weight:bold">+15%</td>
+      <td class="ev-plus">+15%</td>
     </tr>
     <tr class="">
-      <td>4</td>
+      <td><span class="rank-badge r">4</span></td>
       <td>-</td>
-      <td>ミラージュナイト</td>
-      <td>丹内</td>
+      <td><span class="horse-name">ミラージュナイト</span></td>
+      <td><span class="jockey">丹内</span></td>
       <td>牡4</td>
       <td>57.0kg</td>
-      <td><span class="score-bar" style="width:96px"></span>64.8%<span style="color:#555;font-size:.75rem"> (-0.9%)</span></td>
-      <td>8.8</td>
+      <td><span class="score-bar" style="width:96px"></span><span class="score-text">64.8%</span><span style="color:#555;font-size:.75rem"> (-0.9%)</span></td>
+      <td><span class="odds">8.8</span></td>
       <td>2.8倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+79%</td>
+      <td class="ev-plus-high">+78%</td>
     </tr>
     <tr class="">
-      <td>5</td>
+      <td><span class="rank-badge r">5</span></td>
       <td>-</td>
-      <td>ローシャムパーク</td>
-      <td>ルメール</td>
+      <td><span class="horse-name">ローシャムパーク</span></td>
+      <td><span class="jockey">ルメール</span></td>
       <td>牡7</td>
       <td>57.0kg</td>
-      <td><span class="score-bar" style="width:91px"></span>61.3%<span style="color:#555;font-size:.75rem"> (-3.4%)</span></td>
-      <td>5.9</td>
+      <td><span class="score-bar" style="width:91px"></span><span class="score-text">61.2%</span><span style="color:#555;font-size:.75rem"> (-3.6%)</span></td>
+      <td><span class="odds">5.8</span></td>
       <td>1.8倍</td>
-      <td style="color:#90ee90;font-weight:bold">+13%</td>
+      <td class="ev-plus">+11%</td>
     </tr>
     <tr class="">
-      <td>6</td>
+      <td><span class="rank-badge r">6</span></td>
       <td>-</td>
-      <td>パンジャ</td>
-      <td>田辺</td>
+      <td><span class="horse-name">パンジャ</span></td>
+      <td><span class="jockey">田辺</span></td>
       <td>牡5</td>
       <td>57.0kg</td>
-      <td><span class="score-bar" style="width:76px"></span>51.3%<span style="color:#555;font-size:.75rem"> (-10.1%)</span></td>
-      <td>18.0</td>
+      <td><span class="score-bar" style="width:76px"></span><span class="score-text">51.3%</span><span style="color:#555;font-size:.75rem"> (-9.9%)</span></td>
+      <td><span class="odds">18.0</span></td>
       <td>5.6倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+189%</td>
+      <td class="ev-plus-high">+189%</td>
     </tr>
     <tr class="">
-      <td>7</td>
+      <td><span class="rank-badge r">7</span></td>
       <td>-</td>
-      <td>ゴールデンスナップ</td>
-      <td>浜中</td>
+      <td><span class="horse-name">ゴールデンスナップ</span></td>
+      <td><span class="jockey">浜中</span></td>
       <td>牝6</td>
       <td>55.0kg</td>
-      <td><span class="score-bar" style="width:57px"></span>38.7%<span style="color:#555;font-size:.75rem"> (-12.5%)</span></td>
-      <td>21.9</td>
-      <td>6.9倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+166%</td>
+      <td><span class="score-bar" style="width:57px"></span><span class="score-text">38.7%</span><span style="color:#555;font-size:.75rem"> (-12.5%)</span></td>
+      <td><span class="odds">21.8</span></td>
+      <td>6.8倍</td>
+      <td class="ev-plus-high">+164%</td>
     </tr>
     <tr class="">
-      <td>8</td>
+      <td><span class="rank-badge r">8</span></td>
       <td>-</td>
-      <td>マイネルカンパーナ</td>
-      <td>津村</td>
+      <td><span class="horse-name">マイネルカンパーナ</span></td>
+      <td><span class="jockey">津村</span></td>
       <td>牡6</td>
       <td>57.0kg</td>
-      <td><span class="score-bar" style="width:43px"></span>29.0%<span style="color:#555;font-size:.75rem"> (-9.8%)</span></td>
-      <td>35.5</td>
-      <td>11.1倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+222%</td>
+      <td><span class="score-bar" style="width:44px"></span><span class="score-text">30.1%</span><span style="color:#555;font-size:.75rem"> (-8.7%)</span></td>
+      <td><span class="odds">35.3</span></td>
+      <td>11.0倍</td>
+      <td class="ev-plus-high">+232%</td>
     </tr>
     <tr class="">
-      <td>9</td>
+      <td><span class="rank-badge r">9</span></td>
       <td>-</td>
-      <td>ラスカンブレス</td>
-      <td></td>
+      <td><span class="horse-name">ラスカンブレス</span></td>
+      <td><span class="jockey"></span></td>
       <td>セ5</td>
       <td>57.0kg</td>
-      <td><span class="score-bar" style="width:41px"></span>28.0%<span style="color:#555;font-size:.75rem"> (-1.0%)</span></td>
-      <td>52.6</td>
-      <td>16.5倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+361%</td>
+      <td><span class="score-bar" style="width:42px"></span><span class="score-text">28.4%</span><span style="color:#555;font-size:.75rem"> (-1.7%)</span></td>
+      <td><span class="odds">52.3</span></td>
+      <td>16.4倍</td>
+      <td class="ev-plus-high">+364%</td>
     </tr>
     <tr class="">
-      <td>10</td>
+      <td><span class="rank-badge r">10</span></td>
       <td>-</td>
-      <td>ヴェルミセル</td>
-      <td></td>
-      <td>牝6</td>
-      <td>55.0kg</td>
-      <td><span class="score-bar" style="width:36px"></span>24.6%<span style="color:#555;font-size:.75rem"> (-3.3%)</span></td>
-      <td>42.9</td>
-      <td>13.4倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+231%</td>
-    </tr>
-    <tr class="">
-      <td>11</td>
-      <td>-</td>
-      <td>ヤマニンブークリエ</td>
-      <td></td>
-      <td>牡4</td>
-      <td>57.0kg</td>
-      <td><span class="score-bar" style="width:34px"></span>23.4%<span style="color:#555;font-size:.75rem"> (-1.2%)</span></td>
-      <td>56.9</td>
-      <td>17.8倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+318%</td>
-    </tr>
-    <tr class="">
-      <td>12</td>
-      <td>-</td>
-      <td>ブレイヴロッカー</td>
-      <td></td>
+      <td><span class="horse-name">ブレイヴロッカー</span></td>
+      <td><span class="jockey"></span></td>
       <td>セ6</td>
       <td>57.0kg</td>
-      <td><span class="score-bar" style="width:31px"></span>21.3%<span style="color:#555;font-size:.75rem"> (-2.1%)</span></td>
-      <td>64.2</td>
-      <td>20.1倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+328%</td>
+      <td><span class="score-bar" style="width:37px"></span><span class="score-text">25.2%</span><span style="color:#555;font-size:.75rem"> (-3.1%)</span></td>
+      <td><span class="odds">63.9</span></td>
+      <td>20.0倍</td>
+      <td class="ev-plus-high">+405%</td>
     </tr>
     <tr class="">
-      <td>13</td>
+      <td><span class="rank-badge r">11</span></td>
       <td>-</td>
-      <td>チャックネイト</td>
-      <td></td>
-      <td>セ8</td>
+      <td><span class="horse-name">ヴェルミセル</span></td>
+      <td><span class="jockey"></span></td>
+      <td>牝6</td>
+      <td>55.0kg</td>
+      <td><span class="score-bar" style="width:36px"></span><span class="score-text">24.6%</span><span style="color:#555;font-size:.75rem"> (-0.6%)</span></td>
+      <td><span class="odds">42.7</span></td>
+      <td>13.4倍</td>
+      <td class="ev-plus-high">+229%</td>
+    </tr>
+    <tr class="">
+      <td><span class="rank-badge r">12</span></td>
+      <td>-</td>
+      <td><span class="horse-name">ヤマニンブークリエ</span></td>
+      <td><span class="jockey"></span></td>
+      <td>牡4</td>
       <td>57.0kg</td>
-      <td><span class="score-bar" style="width:30px"></span>20.8%<span style="color:#555;font-size:.75rem"> (-0.5%)</span></td>
-      <td>51.6</td>
-      <td>16.2倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+235%</td>
+      <td><span class="score-bar" style="width:32px"></span><span class="score-text">21.6%</span><span style="color:#555;font-size:.75rem"> (-3.0%)</span></td>
+      <td><span class="odds">56.6</span></td>
+      <td>17.7倍</td>
+      <td class="ev-plus-high">+282%</td>
     </tr>
     <tr class="">
-      <td>14</td>
+      <td><span class="rank-badge r">13</span></td>
       <td>-</td>
-      <td>メリオーレム</td>
-      <td></td>
+      <td><span class="horse-name">メリオーレム</span></td>
+      <td><span class="jockey"></span></td>
       <td>牡5</td>
       <td>57.0kg</td>
-      <td><span class="score-bar" style="width:23px"></span>15.4%<span style="color:#555;font-size:.75rem"> (-5.3%)</span></td>
-      <td>74.6</td>
-      <td>23.4倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+261%</td>
+      <td><span class="score-bar" style="width:23px"></span><span class="score-text">15.4%</span><span style="color:#555;font-size:.75rem"> (-6.2%)</span></td>
+      <td><span class="odds">74.2</span></td>
+      <td>23.2倍</td>
+      <td class="ev-plus-high">+258%</td>
     </tr>
     <tr class="">
-      <td>15</td>
+      <td><span class="rank-badge r">14</span></td>
       <td>-</td>
-      <td>メイショウブレゲ</td>
-      <td>石橋脩</td>
+      <td><span class="horse-name">チャックネイト</span></td>
+      <td><span class="jockey"></span></td>
+      <td>セ8</td>
+      <td>57.0kg</td>
+      <td><span class="score-bar" style="width:20px"></span><span class="score-text">13.7%</span><span style="color:#555;font-size:.75rem"> (-1.8%)</span></td>
+      <td><span class="odds">73.7</span></td>
+      <td>23.0倍</td>
+      <td class="ev-plus-high">+215%</td>
+    </tr>
+    <tr class="">
+      <td><span class="rank-badge r">15</span></td>
+      <td>-</td>
+      <td><span class="horse-name">メイショウブレゲ</span></td>
+      <td><span class="jockey">石橋脩</span></td>
       <td>牡7</td>
       <td>57.0kg</td>
-      <td><span class="score-bar" style="width:6px"></span>4.6%<span style="color:#555;font-size:.75rem"> (-10.9%)</span></td>
-      <td>135.1</td>
-      <td>42.3倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+94%</td>
+      <td><span class="score-bar" style="width:6px"></span><span class="score-text">4.6%</span><span style="color:#555;font-size:.75rem"> (-9.1%)</span></td>
+      <td><span class="odds">134.5</span></td>
+      <td>42.1倍</td>
+      <td class="ev-plus-high">+93%</td>
     </tr>
     <tr class="">
-      <td>16</td>
+      <td><span class="rank-badge r">16</span></td>
       <td>-</td>
-      <td>コスモブッドレア</td>
-      <td></td>
+      <td><span class="horse-name">コスモブッドレア</span></td>
+      <td><span class="jockey"></span></td>
       <td>牡5</td>
       <td>57.0kg</td>
-      <td><span class="score-bar" style="width:3px"></span>2.6%<span style="color:#555;font-size:.75rem"> (-2.0%)</span></td>
-      <td>174.0</td>
-      <td>54.5倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+43%</td>
+      <td><span class="score-bar" style="width:3px"></span><span class="score-text">2.6%</span><span style="color:#555;font-size:.75rem"> (-2.0%)</span></td>
+      <td><span class="odds">173.2</span></td>
+      <td>54.2倍</td>
+      <td class="ev-plus">+42%</td>
     </tr>
     <tr class="">
-      <td>17</td>
+      <td><span class="rank-badge r">17</span></td>
       <td>-</td>
-      <td>シルブロン</td>
-      <td></td>
+      <td><span class="horse-name">シルブロン</span></td>
+      <td><span class="jockey"></span></td>
       <td>セ8</td>
       <td>57.0kg</td>
-      <td><span class="score-bar" style="width:1px"></span>1.1%<span style="color:#555;font-size:.75rem"> (-1.5%)</span></td>
-      <td>164.3</td>
-      <td>51.5倍</td>
-      <td style="color:#c0392b;font-weight:bold">-42%</td>
+      <td><span class="score-bar" style="width:1px"></span><span class="score-text">1.1%</span><span style="color:#555;font-size:.75rem"> (-1.5%)</span></td>
+      <td><span class="odds">163.5</span></td>
+      <td>51.1倍</td>
+      <td class="ev-minus">-42%</td>
     </tr></table>
 <div class="bets">
   <div class="bet">
     <div class="bet-type">複勝</div>
     <div class="bet-horses">コーチェラバレー → ショウナンラプンタ → ミラージュナイト → ローシャムパーク</div>
-    <div class="bet-reason">コーチェラバレー EV+32% / ショウナンラプンタ EV+15% / ミラージュナイト EV+79% / ローシャムパーク EV+13%</div>
+    <div class="bet-reason">コーチェラバレー EV+32% / ショウナンラプンタ EV+15% / ミラージュナイト EV+78% / ローシャムパーク EV+11%</div>
   </div>
   <div class="bet">
     <div class="bet-type">ワイド</div>
@@ -287,256 +362,256 @@ h1{font-size:1.6rem;color:#f0c040;margin-bottom:24px;border-bottom:2px solid #33
       <th>複勝確率</th><th>単勝オッズ</th><th>推定複勝</th><th>期待値</th>
     </tr>
     <tr class="rank-1">
-      <td>1</td>
+      <td><span class="rank-badge r1">1</span></td>
       <td>-</td>
-      <td>ゾロアストロ</td>
-      <td></td>
+      <td><span class="horse-name">ゾロアストロ</span></td>
+      <td><span class="jockey"></span></td>
       <td>牡3</td>
       <td>57.0kg</td>
-      <td><span class="score-bar" style="width:120px"></span>82.1%</td>
-      <td>4.5</td>
+      <td><span class="score-bar" style="width:120px"></span><span class="score-text">82.1%</span></td>
+      <td><span class="odds">4.5</span></td>
       <td>1.4倍</td>
-      <td style="color:#90ee90;font-weight:bold">+15%</td>
+      <td class="ev-plus">+15%</td>
     </tr>
     <tr class="rank-2">
-      <td>2</td>
+      <td><span class="rank-badge r2">2</span></td>
       <td>-</td>
-      <td>サトノシャイニング</td>
-      <td>西村淳</td>
+      <td><span class="horse-name">サトノシャイニング</span></td>
+      <td><span class="jockey">西村淳</span></td>
       <td>牡4</td>
       <td>57.0kg</td>
-      <td><span class="score-bar" style="width:117px"></span>80.7%<span style="color:#555;font-size:.75rem"> (-1.4%)</span></td>
-      <td>4.2</td>
+      <td><span class="score-bar" style="width:117px"></span><span class="score-text">80.7%</span><span style="color:#555;font-size:.75rem"> (-1.4%)</span></td>
+      <td><span class="odds">4.2</span></td>
       <td>1.3倍</td>
-      <td style="color:#90ee90;font-weight:bold">+6%</td>
+      <td class="ev-plus">+6%</td>
     </tr>
     <tr class="rank-3">
-      <td>3</td>
+      <td><span class="rank-badge r3">3</span></td>
       <td>-</td>
-      <td>ロードデルレイ</td>
-      <td>マーカン</td>
+      <td><span class="horse-name">ロードデルレイ</span></td>
+      <td><span class="jockey">マーカン</span></td>
       <td>牡6</td>
       <td>58.0kg</td>
-      <td><span class="score-bar" style="width:103px"></span>70.5%<span style="color:#555;font-size:.75rem"> (-10.2%)</span></td>
-      <td>8.9</td>
+      <td><span class="score-bar" style="width:103px"></span><span class="score-text">70.5%</span><span style="color:#555;font-size:.75rem"> (-10.2%)</span></td>
+      <td><span class="odds">8.9</span></td>
       <td>2.8倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+96%</td>
+      <td class="ev-plus-high">+96%</td>
     </tr>
     <tr class="">
-      <td>4</td>
+      <td><span class="rank-badge r">4</span></td>
       <td>-</td>
-      <td>ガイアメンテ</td>
-      <td>武豊</td>
+      <td><span class="horse-name">ガイアメンテ</span></td>
+      <td><span class="jockey">武豊</span></td>
       <td>牡5</td>
       <td>57.0kg</td>
-      <td><span class="score-bar" style="width:98px"></span>67.4%<span style="color:#555;font-size:.75rem"> (-3.1%)</span></td>
-      <td>11.3</td>
+      <td><span class="score-bar" style="width:98px"></span><span class="score-text">67.4%</span><span style="color:#555;font-size:.75rem"> (-3.1%)</span></td>
+      <td><span class="odds">11.3</span></td>
       <td>3.5倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+137%</td>
+      <td class="ev-plus-high">+137%</td>
     </tr>
     <tr class="">
-      <td>5</td>
+      <td><span class="rank-badge r">5</span></td>
       <td>-</td>
-      <td>ホウオウビスケッツ</td>
-      <td>岩田康</td>
+      <td><span class="horse-name">ホウオウビスケッツ</span></td>
+      <td><span class="jockey">岩田康</span></td>
       <td>牡6</td>
       <td>57.0kg</td>
-      <td><span class="score-bar" style="width:78px"></span>53.4%<span style="color:#555;font-size:.75rem"> (-13.9%)</span></td>
-      <td>14.6</td>
+      <td><span class="score-bar" style="width:78px"></span><span class="score-text">53.4%</span><span style="color:#555;font-size:.75rem"> (-13.9%)</span></td>
+      <td><span class="odds">14.6</span></td>
       <td>4.6倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+143%</td>
+      <td class="ev-plus-high">+143%</td>
     </tr>
     <tr class="">
-      <td>6</td>
+      <td><span class="rank-badge r">6</span></td>
       <td>-</td>
-      <td>デビットバローズ</td>
-      <td>池添</td>
+      <td><span class="horse-name">デビットバローズ</span></td>
+      <td><span class="jockey">池添</span></td>
       <td>セ7</td>
       <td>58.0kg</td>
-      <td><span class="score-bar" style="width:75px"></span>51.8%<span style="color:#555;font-size:.75rem"> (-1.6%)</span></td>
-      <td>15.8</td>
+      <td><span class="score-bar" style="width:75px"></span><span class="score-text">51.8%</span><span style="color:#555;font-size:.75rem"> (-1.6%)</span></td>
+      <td><span class="odds">15.8</span></td>
       <td>4.9倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+155%</td>
+      <td class="ev-plus-high">+155%</td>
     </tr>
     <tr class="">
-      <td>7</td>
+      <td><span class="rank-badge r">7</span></td>
       <td>-</td>
-      <td>ジャスティンビスタ</td>
-      <td>松若</td>
+      <td><span class="horse-name">ジャスティンビスタ</span></td>
+      <td><span class="jockey">松若</span></td>
       <td>セ3</td>
       <td>56.0kg</td>
-      <td><span class="score-bar" style="width:74px"></span>51.2%<span style="color:#555;font-size:.75rem"> (-0.6%)</span></td>
-      <td>13.7</td>
+      <td><span class="score-bar" style="width:74px"></span><span class="score-text">51.2%</span><span style="color:#555;font-size:.75rem"> (-0.6%)</span></td>
+      <td><span class="odds">13.7</span></td>
       <td>4.3倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+119%</td>
+      <td class="ev-plus-high">+119%</td>
     </tr>
     <tr class="">
-      <td>8</td>
+      <td><span class="rank-badge r">8</span></td>
       <td>-</td>
-      <td>レディネス</td>
-      <td>横山典</td>
+      <td><span class="horse-name">レディネス</span></td>
+      <td><span class="jockey">横山典</span></td>
       <td>牡4</td>
       <td>57.0kg</td>
-      <td><span class="score-bar" style="width:71px"></span>48.8%<span style="color:#555;font-size:.75rem"> (-2.5%)</span></td>
-      <td>10.7</td>
+      <td><span class="score-bar" style="width:71px"></span><span class="score-text">48.8%</span><span style="color:#555;font-size:.75rem"> (-2.5%)</span></td>
+      <td><span class="odds">10.7</span></td>
       <td>3.3倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+63%</td>
+      <td class="ev-plus-high">+63%</td>
     </tr>
     <tr class="">
-      <td>9</td>
+      <td><span class="rank-badge r">9</span></td>
       <td>-</td>
-      <td>メイショウハチコウ</td>
-      <td>菱田</td>
+      <td><span class="horse-name">メイショウハチコウ</span></td>
+      <td><span class="jockey">菱田</span></td>
       <td>牡3</td>
       <td>56.0kg</td>
-      <td><span class="score-bar" style="width:62px"></span>42.6%<span style="color:#555;font-size:.75rem"> (-6.1%)</span></td>
-      <td>22.5</td>
+      <td><span class="score-bar" style="width:62px"></span><span class="score-text">42.6%</span><span style="color:#555;font-size:.75rem"> (-6.1%)</span></td>
+      <td><span class="odds">22.5</span></td>
       <td>7.0倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+199%</td>
+      <td class="ev-plus-high">+199%</td>
     </tr>
     <tr class="">
-      <td>10</td>
+      <td><span class="rank-badge r">10</span></td>
       <td>-</td>
-      <td>キープカルム</td>
-      <td>坂井</td>
+      <td><span class="horse-name">キープカルム</span></td>
+      <td><span class="jockey">坂井</span></td>
       <td>牡5</td>
       <td>57.0kg</td>
-      <td><span class="score-bar" style="width:61px"></span>41.9%<span style="color:#555;font-size:.75rem"> (-0.7%)</span></td>
-      <td>22.2</td>
+      <td><span class="score-bar" style="width:61px"></span><span class="score-text">41.9%</span><span style="color:#555;font-size:.75rem"> (-0.7%)</span></td>
+      <td><span class="odds">22.2</span></td>
       <td>6.9倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+190%</td>
+      <td class="ev-plus-high">+190%</td>
     </tr>
     <tr class="">
-      <td>11</td>
+      <td><span class="rank-badge r">11</span></td>
       <td>-</td>
-      <td>ファーヴェント</td>
-      <td>Ｃデムー</td>
+      <td><span class="horse-name">ファーヴェント</span></td>
+      <td><span class="jockey">Ｃデムー</span></td>
       <td>牡5</td>
       <td>57.0kg</td>
-      <td><span class="score-bar" style="width:55px"></span>38.1%<span style="color:#555;font-size:.75rem"> (-3.8%)</span></td>
-      <td>23.5</td>
+      <td><span class="score-bar" style="width:55px"></span><span class="score-text">38.1%</span><span style="color:#555;font-size:.75rem"> (-3.8%)</span></td>
+      <td><span class="odds">23.5</span></td>
       <td>7.3倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+179%</td>
+      <td class="ev-plus-high">+179%</td>
     </tr>
     <tr class="">
-      <td>12</td>
+      <td><span class="rank-badge r">12</span></td>
       <td>-</td>
-      <td>ゴンバデカーブース</td>
-      <td></td>
+      <td><span class="horse-name">ゴンバデカーブース</span></td>
+      <td><span class="jockey"></span></td>
       <td>牡5</td>
       <td>57.0kg</td>
-      <td><span class="score-bar" style="width:48px"></span>33.5%<span style="color:#555;font-size:.75rem"> (-4.6%)</span></td>
-      <td>29.8</td>
+      <td><span class="score-bar" style="width:48px"></span><span class="score-text">33.5%</span><span style="color:#555;font-size:.75rem"> (-4.6%)</span></td>
+      <td><span class="odds">29.8</span></td>
       <td>9.3倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+211%</td>
+      <td class="ev-plus-high">+211%</td>
     </tr>
     <tr class="">
-      <td>13</td>
+      <td><span class="rank-badge r">13</span></td>
       <td>-</td>
-      <td>サフィラ</td>
-      <td>松山</td>
+      <td><span class="horse-name">サフィラ</span></td>
+      <td><span class="jockey">松山</span></td>
       <td>牝5</td>
       <td>55.0kg</td>
-      <td><span class="score-bar" style="width:48px"></span>33.4%<span style="color:#555;font-size:.75rem"> (-0.1%)</span></td>
-      <td>28.3</td>
+      <td><span class="score-bar" style="width:48px"></span><span class="score-text">33.4%</span><span style="color:#555;font-size:.75rem"> (-0.1%)</span></td>
+      <td><span class="odds">28.3</span></td>
       <td>8.8倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+195%</td>
+      <td class="ev-plus-high">+195%</td>
     </tr>
     <tr class="">
-      <td>14</td>
+      <td><span class="rank-badge r">14</span></td>
       <td>-</td>
-      <td>レガーロデルシエロ</td>
-      <td></td>
+      <td><span class="horse-name">レガーロデルシエロ</span></td>
+      <td><span class="jockey"></span></td>
       <td>牡5</td>
       <td>57.0kg</td>
-      <td><span class="score-bar" style="width:41px"></span>28.5%<span style="color:#555;font-size:.75rem"> (-4.9%)</span></td>
-      <td>45.6</td>
+      <td><span class="score-bar" style="width:41px"></span><span class="score-text">28.5%</span><span style="color:#555;font-size:.75rem"> (-4.9%)</span></td>
+      <td><span class="odds">45.6</span></td>
       <td>14.2倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+305%</td>
+      <td class="ev-plus-high">+305%</td>
     </tr>
     <tr class="">
-      <td>15</td>
+      <td><span class="rank-badge r">15</span></td>
       <td>-</td>
-      <td>ヤマニンブークリエ</td>
-      <td></td>
+      <td><span class="horse-name">ヤマニンブークリエ</span></td>
+      <td><span class="jockey"></span></td>
       <td>牡4</td>
       <td>57.0kg</td>
-      <td><span class="score-bar" style="width:39px"></span>27.0%<span style="color:#555;font-size:.75rem"> (-1.4%)</span></td>
-      <td>100.3</td>
+      <td><span class="score-bar" style="width:39px"></span><span class="score-text">27.0%</span><span style="color:#555;font-size:.75rem"> (-1.4%)</span></td>
+      <td><span class="odds">100.3</span></td>
       <td>31.3倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+746%</td>
+      <td class="ev-plus-high">+746%</td>
     </tr>
     <tr class="">
-      <td>16</td>
+      <td><span class="rank-badge r">16</span></td>
       <td>-</td>
-      <td>マイネルケレリウス</td>
-      <td></td>
+      <td><span class="horse-name">マイネルケレリウス</span></td>
+      <td><span class="jockey"></span></td>
       <td>牡6</td>
       <td>57.0kg</td>
-      <td><span class="score-bar" style="width:39px"></span>26.8%<span style="color:#555;font-size:.75rem"> (-0.3%)</span></td>
-      <td>50.9</td>
+      <td><span class="score-bar" style="width:39px"></span><span class="score-text">26.8%</span><span style="color:#555;font-size:.75rem"> (-0.3%)</span></td>
+      <td><span class="odds">50.9</span></td>
       <td>15.9倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+325%</td>
+      <td class="ev-plus-high">+325%</td>
     </tr>
     <tr class="">
-      <td>17</td>
+      <td><span class="rank-badge r">17</span></td>
       <td>-</td>
-      <td>ロングラン</td>
-      <td></td>
+      <td><span class="horse-name">ロングラン</span></td>
+      <td><span class="jockey"></span></td>
       <td>セ8</td>
       <td>58.0kg</td>
-      <td><span class="score-bar" style="width:31px"></span>21.4%<span style="color:#555;font-size:.75rem"> (-5.4%)</span></td>
-      <td>111.8</td>
+      <td><span class="score-bar" style="width:31px"></span><span class="score-text">21.4%</span><span style="color:#555;font-size:.75rem"> (-5.4%)</span></td>
+      <td><span class="odds">111.8</span></td>
       <td>34.9倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+646%</td>
+      <td class="ev-plus-high">+646%</td>
     </tr>
     <tr class="">
-      <td>18</td>
+      <td><span class="rank-badge r">18</span></td>
       <td>-</td>
-      <td>センツブラッド</td>
-      <td></td>
+      <td><span class="horse-name">センツブラッド</span></td>
+      <td><span class="jockey"></span></td>
       <td>牡4</td>
       <td>57.0kg</td>
-      <td><span class="score-bar" style="width:27px"></span>18.8%<span style="color:#555;font-size:.75rem"> (-2.5%)</span></td>
-      <td>94.6</td>
+      <td><span class="score-bar" style="width:27px"></span><span class="score-text">18.8%</span><span style="color:#555;font-size:.75rem"> (-2.5%)</span></td>
+      <td><span class="odds">94.6</span></td>
       <td>29.5倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+456%</td>
+      <td class="ev-plus-high">+456%</td>
     </tr>
     <tr class="">
-      <td>19</td>
+      <td><span class="rank-badge r">19</span></td>
       <td>-</td>
-      <td>ブエナオンダ</td>
-      <td>田山</td>
+      <td><span class="horse-name">ブエナオンダ</span></td>
+      <td><span class="jockey">田山</span></td>
       <td>牡5</td>
       <td>58.0kg</td>
-      <td><span class="score-bar" style="width:21px"></span>14.8%<span style="color:#555;font-size:.75rem"> (-4.0%)</span></td>
-      <td>118.1</td>
+      <td><span class="score-bar" style="width:21px"></span><span class="score-text">14.8%</span><span style="color:#555;font-size:.75rem"> (-4.0%)</span></td>
+      <td><span class="odds">118.1</span></td>
       <td>36.8倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+446%</td>
+      <td class="ev-plus-high">+446%</td>
     </tr>
     <tr class="">
-      <td>20</td>
+      <td><span class="rank-badge r">20</span></td>
       <td>-</td>
-      <td>コスモブッドレア</td>
-      <td></td>
+      <td><span class="horse-name">コスモブッドレア</span></td>
+      <td><span class="jockey"></span></td>
       <td>牡5</td>
       <td>57.0kg</td>
-      <td><span class="score-bar" style="width:4px"></span>3.0%<span style="color:#555;font-size:.75rem"> (-11.8%)</span></td>
-      <td>413.9</td>
+      <td><span class="score-bar" style="width:4px"></span><span class="score-text">3.0%</span><span style="color:#555;font-size:.75rem"> (-11.8%)</span></td>
+      <td><span class="odds">413.9</span></td>
       <td>99.0倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+196%</td>
+      <td class="ev-plus-high">+196%</td>
     </tr>
     <tr class="">
-      <td>21</td>
+      <td><span class="rank-badge r">21</span></td>
       <td>-</td>
-      <td>ショウナンマグマ</td>
-      <td>吉村</td>
+      <td><span class="horse-name">ショウナンマグマ</span></td>
+      <td><span class="jockey">吉村</span></td>
       <td>セ7</td>
       <td>57.0kg</td>
-      <td><span class="score-bar" style="width:3px"></span>2.2%<span style="color:#555;font-size:.75rem"> (-0.8%)</span></td>
-      <td>180.7</td>
+      <td><span class="score-bar" style="width:3px"></span><span class="score-text">2.2%</span><span style="color:#555;font-size:.75rem"> (-0.8%)</span></td>
+      <td><span class="odds">180.7</span></td>
       <td>56.4倍</td>
-      <td style="color:#90ee90;font-weight:bold">+24%</td>
+      <td class="ev-plus">+24%</td>
     </tr></table>
 <div class="bets">
   <div class="bet">
@@ -574,238 +649,238 @@ h1{font-size:1.6rem;color:#f0c040;margin-bottom:24px;border-bottom:2px solid #33
       <th>複勝確率</th><th>単勝オッズ</th><th>推定複勝</th><th>期待値</th>
     </tr>
     <tr class="rank-1">
-      <td>1</td>
+      <td><span class="rank-badge r1">1</span></td>
       <td>-</td>
-      <td>ミッキーファイト</td>
-      <td>戸崎圭</td>
+      <td><span class="horse-name">ミッキーファイト</span></td>
+      <td><span class="jockey">戸崎圭</span></td>
       <td>牡5</td>
       <td>58.0kg</td>
-      <td><span class="score-bar" style="width:120px"></span>95.5%</td>
-      <td>2.0</td>
+      <td><span class="score-bar" style="width:120px"></span><span class="score-text">95.5%</span></td>
+      <td><span class="odds">2.0</span></td>
       <td>1.0倍</td>
-      <td style="color:#888;font-weight:bold">-5%</td>
+      <td class="ev-neutral">-5%</td>
     </tr>
     <tr class="rank-2">
-      <td>2</td>
+      <td><span class="rank-badge r2">2</span></td>
       <td>-</td>
-      <td>ダブルハートボンド</td>
-      <td>坂井</td>
+      <td><span class="horse-name">ダブルハートボンド</span></td>
+      <td><span class="jockey">坂井</span></td>
       <td>牝5</td>
       <td>56.0kg</td>
-      <td><span class="score-bar" style="width:106px"></span>84.8%<span style="color:#555;font-size:.75rem"> (-10.7%)</span></td>
-      <td>5.0</td>
+      <td><span class="score-bar" style="width:106px"></span><span class="score-text">84.8%</span><span style="color:#555;font-size:.75rem"> (-10.7%)</span></td>
+      <td><span class="odds">5.0</span></td>
       <td>1.7倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+42%</td>
+      <td class="ev-plus">+41%</td>
     </tr>
     <tr class="rank-3">
-      <td>3</td>
+      <td><span class="rank-badge r3">3</span></td>
       <td>-</td>
-      <td>ウィルソンテソーロ</td>
-      <td>川田</td>
+      <td><span class="horse-name">ウィルソンテソーロ</span></td>
+      <td><span class="jockey">川田</span></td>
       <td>牡7</td>
       <td>58.0kg</td>
-      <td><span class="score-bar" style="width:93px"></span>74.4%<span style="color:#555;font-size:.75rem"> (-10.4%)</span></td>
-      <td>9.0</td>
+      <td><span class="score-bar" style="width:93px"></span><span class="score-text">74.4%</span><span style="color:#555;font-size:.75rem"> (-10.4%)</span></td>
+      <td><span class="odds">8.9</span></td>
       <td>3.0倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+124%</td>
+      <td class="ev-plus-high">+120%</td>
     </tr>
     <tr class="">
-      <td>4</td>
+      <td><span class="rank-badge r">4</span></td>
       <td>-</td>
-      <td>シルバーレシオ</td>
-      <td>Ｃデムー</td>
+      <td><span class="horse-name">シルバーレシオ</span></td>
+      <td><span class="jockey">Ｃデムー</span></td>
       <td>牡3</td>
       <td>57.0kg</td>
-      <td><span class="score-bar" style="width:82px"></span>65.6%<span style="color:#555;font-size:.75rem"> (-8.8%)</span></td>
-      <td>12.9</td>
-      <td>4.3倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+182%</td>
+      <td><span class="score-bar" style="width:82px"></span><span class="score-text">65.7%</span><span style="color:#555;font-size:.75rem"> (-8.7%)</span></td>
+      <td><span class="odds">12.7</span></td>
+      <td>4.2倍</td>
+      <td class="ev-plus-high">+177%</td>
     </tr>
     <tr class="">
-      <td>5</td>
+      <td><span class="rank-badge r">5</span></td>
       <td>-</td>
-      <td>ムルソー</td>
-      <td>松山</td>
+      <td><span class="horse-name">ムルソー</span></td>
+      <td><span class="jockey">松山</span></td>
       <td>牡5</td>
       <td>58.0kg</td>
-      <td><span class="score-bar" style="width:81px"></span>64.5%<span style="color:#555;font-size:.75rem"> (-1.0%)</span></td>
-      <td>13.2</td>
+      <td><span class="score-bar" style="width:80px"></span><span class="score-text">64.4%</span><span style="color:#555;font-size:.75rem"> (-1.3%)</span></td>
+      <td><span class="odds">13.1</span></td>
       <td>4.4倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+185%</td>
+      <td class="ev-plus-high">+181%</td>
     </tr>
     <tr class="">
-      <td>6</td>
+      <td><span class="rank-badge r">6</span></td>
       <td>-</td>
-      <td>ロードクロンヌ</td>
-      <td>横山和</td>
+      <td><span class="horse-name">ロードクロンヌ</span></td>
+      <td><span class="jockey">横山和</span></td>
       <td>牡5</td>
       <td>58.0kg</td>
-      <td><span class="score-bar" style="width:73px"></span>58.1%<span style="color:#555;font-size:.75rem"> (-6.4%)</span></td>
-      <td>12.1</td>
+      <td><span class="score-bar" style="width:73px"></span><span class="score-text">58.1%</span><span style="color:#555;font-size:.75rem"> (-6.3%)</span></td>
+      <td><span class="odds">12.0</span></td>
       <td>4.0倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+135%</td>
+      <td class="ev-plus-high">+132%</td>
     </tr>
     <tr class="">
-      <td>7</td>
+      <td><span class="rank-badge r">7</span></td>
       <td>-</td>
-      <td>ラムジェット</td>
-      <td>三浦</td>
+      <td><span class="horse-name">ラムジェット</span></td>
+      <td><span class="jockey">三浦</span></td>
       <td>牡5</td>
       <td>58.0kg</td>
-      <td><span class="score-bar" style="width:65px"></span>52.0%<span style="color:#555;font-size:.75rem"> (-6.1%)</span></td>
-      <td>27.1</td>
-      <td>9.1倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+370%</td>
+      <td><span class="score-bar" style="width:64px"></span><span class="score-text">51.1%</span><span style="color:#555;font-size:.75rem"> (-7.0%)</span></td>
+      <td><span class="odds">26.8</span></td>
+      <td>8.9倍</td>
+      <td class="ev-plus-high">+355%</td>
     </tr>
     <tr class="">
-      <td>8</td>
+      <td><span class="rank-badge r">8</span></td>
       <td>-</td>
-      <td>ドンインザムード</td>
-      <td>荻野極</td>
+      <td><span class="horse-name">ドンインザムード</span></td>
+      <td><span class="jockey">荻野極</span></td>
       <td>牡4</td>
       <td>58.0kg</td>
-      <td><span class="score-bar" style="width:61px"></span>48.9%<span style="color:#555;font-size:.75rem"> (-3.0%)</span></td>
-      <td>18.8</td>
-      <td>6.3倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+207%</td>
+      <td><span class="score-bar" style="width:61px"></span><span class="score-text">48.7%</span><span style="color:#555;font-size:.75rem"> (-2.4%)</span></td>
+      <td><span class="odds">18.6</span></td>
+      <td>6.2倍</td>
+      <td class="ev-plus-high">+201%</td>
     </tr>
     <tr class="">
-      <td>9</td>
+      <td><span class="rank-badge r">9</span></td>
       <td>-</td>
-      <td>ルヴァレドクール</td>
-      <td></td>
+      <td><span class="horse-name">ヘニーガイスト</span></td>
+      <td><span class="jockey"></span></td>
+      <td>牡4</td>
+      <td>58.0kg</td>
+      <td><span class="score-bar" style="width:46px"></span><span class="score-text">36.8%</span><span style="color:#555;font-size:.75rem"> (-11.9%)</span></td>
+      <td><span class="odds">34.8</span></td>
+      <td>11.6倍</td>
+      <td class="ev-plus-high">+326%</td>
+    </tr>
+    <tr class="">
+      <td><span class="rank-badge r">10</span></td>
+      <td>-</td>
+      <td><span class="horse-name">ペリエール</span></td>
+      <td><span class="jockey">武豊</span></td>
+      <td>牡6</td>
+      <td>58.0kg</td>
+      <td><span class="score-bar" style="width:40px"></span><span class="score-text">31.9%</span><span style="color:#555;font-size:.75rem"> (-4.9%)</span></td>
+      <td><span class="odds">33.6</span></td>
+      <td>11.2倍</td>
+      <td class="ev-plus-high">+256%</td>
+    </tr>
+    <tr class="">
+      <td><span class="rank-badge r">11</span></td>
+      <td>-</td>
+      <td><span class="horse-name">ルヴァレドクール</span></td>
+      <td><span class="jockey"></span></td>
       <td>セ4</td>
       <td>58.0kg</td>
-      <td><span class="score-bar" style="width:52px"></span>42.2%<span style="color:#555;font-size:.75rem"> (-6.8%)</span></td>
-      <td>25.8</td>
-      <td>8.6倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+263%</td>
+      <td><span class="score-bar" style="width:38px"></span><span class="score-text">30.8%</span><span style="color:#555;font-size:.75rem"> (-1.1%)</span></td>
+      <td><span class="odds">38.8</span></td>
+      <td>12.9倍</td>
+      <td class="ev-plus-high">+298%</td>
     </tr>
     <tr class="">
-      <td>10</td>
+      <td><span class="rank-badge r">12</span></td>
       <td>-</td>
-      <td>ヘニーガイスト</td>
-      <td></td>
-      <td>牡4</td>
-      <td>58.0kg</td>
-      <td><span class="score-bar" style="width:43px"></span>35.0%<span style="color:#555;font-size:.75rem"> (-7.2%)</span></td>
-      <td>35.2</td>
-      <td>11.8倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+311%</td>
-    </tr>
-    <tr class="">
-      <td>11</td>
-      <td>-</td>
-      <td>ペリエール</td>
-      <td>武豊</td>
-      <td>牡6</td>
-      <td>58.0kg</td>
-      <td><span class="score-bar" style="width:39px"></span>31.8%<span style="color:#555;font-size:.75rem"> (-3.2%)</span></td>
-      <td>34.0</td>
-      <td>11.4倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+261%</td>
-    </tr>
-    <tr class="">
-      <td>12</td>
-      <td>-</td>
-      <td>ヴァルツァーシャル</td>
-      <td>斎藤新</td>
+      <td><span class="horse-name">ヴァルツァーシャル</span></td>
+      <td><span class="jockey">斎藤新</span></td>
       <td>牡7</td>
       <td>58.0kg</td>
-      <td><span class="score-bar" style="width:34px"></span>27.3%<span style="color:#555;font-size:.75rem"> (-4.4%)</span></td>
-      <td>52.5</td>
-      <td>17.5倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+379%</td>
+      <td><span class="score-bar" style="width:37px"></span><span class="score-text">29.7%</span><span style="color:#555;font-size:.75rem"> (-1.1%)</span></td>
+      <td><span class="odds">52.0</span></td>
+      <td>17.3倍</td>
+      <td class="ev-plus-high">+413%</td>
     </tr>
     <tr class="">
-      <td>13</td>
+      <td><span class="rank-badge r">13</span></td>
       <td>-</td>
-      <td>パイロマンサー</td>
-      <td>ルメール</td>
+      <td><span class="horse-name">パイロマンサー</span></td>
+      <td><span class="jockey">ルメール</span></td>
       <td>牡3</td>
       <td>57.0kg</td>
-      <td><span class="score-bar" style="width:33px"></span>26.3%<span style="color:#555;font-size:.75rem"> (-1.0%)</span></td>
-      <td>59.9</td>
-      <td>20.0倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+426%</td>
+      <td><span class="score-bar" style="width:33px"></span><span class="score-text">26.6%</span><span style="color:#555;font-size:.75rem"> (-3.1%)</span></td>
+      <td><span class="odds">59.3</span></td>
+      <td>19.7倍</td>
+      <td class="ev-plus-high">+424%</td>
     </tr>
     <tr class="">
-      <td>14</td>
+      <td><span class="rank-badge r">14</span></td>
       <td>-</td>
-      <td>カズタンジャー</td>
-      <td></td>
-      <td>牡5</td>
-      <td>58.0kg</td>
-      <td><span class="score-bar" style="width:30px"></span>24.2%<span style="color:#555;font-size:.75rem"> (-2.1%)</span></td>
-      <td>80.4</td>
-      <td>26.9倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+550%</td>
-    </tr>
-    <tr class="">
-      <td>15</td>
-      <td>-</td>
-      <td>テンカジョウ</td>
-      <td>池添</td>
-      <td>牝5</td>
-      <td>56.0kg</td>
-      <td><span class="score-bar" style="width:30px"></span>24.0%<span style="color:#555;font-size:.75rem"> (-0.1%)</span></td>
-      <td>96.3</td>
-      <td>32.2倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+673%</td>
-    </tr>
-    <tr class="">
-      <td>16</td>
-      <td>-</td>
-      <td>ダノンフィーゴ</td>
-      <td>岩田望</td>
+      <td><span class="horse-name">ダノンフィーゴ</span></td>
+      <td><span class="jockey">岩田望</span></td>
       <td>牡4</td>
       <td>58.0kg</td>
-      <td><span class="score-bar" style="width:29px"></span>23.4%<span style="color:#555;font-size:.75rem"> (-0.6%)</span></td>
-      <td>59.4</td>
-      <td>19.8倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+364%</td>
+      <td><span class="score-bar" style="width:30px"></span><span class="score-text">24.5%</span><span style="color:#555;font-size:.75rem"> (-2.1%)</span></td>
+      <td><span class="odds">58.8</span></td>
+      <td>19.5倍</td>
+      <td class="ev-plus-high">+380%</td>
     </tr>
     <tr class="">
-      <td>17</td>
+      <td><span class="rank-badge r">15</span></td>
       <td>-</td>
-      <td>ハピ</td>
-      <td></td>
+      <td><span class="horse-name">テンカジョウ</span></td>
+      <td><span class="jockey">池添</span></td>
+      <td>牝5</td>
+      <td>56.0kg</td>
+      <td><span class="score-bar" style="width:30px"></span><span class="score-text">24.4%</span><span style="color:#555;font-size:.75rem"> (-0.2%)</span></td>
+      <td><span class="odds">95.3</span></td>
+      <td>31.7倍</td>
+      <td class="ev-plus-high">+673%</td>
+    </tr>
+    <tr class="">
+      <td><span class="rank-badge r">16</span></td>
+      <td>-</td>
+      <td><span class="horse-name">カズタンジャー</span></td>
+      <td><span class="jockey"></span></td>
+      <td>牡5</td>
+      <td>58.0kg</td>
+      <td><span class="score-bar" style="width:30px"></span><span class="score-text">24.2%</span><span style="color:#555;font-size:.75rem"> (-0.2%)</span></td>
+      <td><span class="odds">79.5</span></td>
+      <td>26.4倍</td>
+      <td class="ev-plus-high">+539%</td>
+    </tr>
+    <tr class="">
+      <td><span class="rank-badge r">17</span></td>
+      <td>-</td>
+      <td><span class="horse-name">ハピ</span></td>
+      <td><span class="jockey"></span></td>
       <td>牡7</td>
       <td>58.0kg</td>
-      <td><span class="score-bar" style="width:27px"></span>22.1%<span style="color:#555;font-size:.75rem"> (-1.3%)</span></td>
-      <td>66.8</td>
-      <td>22.3倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+393%</td>
+      <td><span class="score-bar" style="width:27px"></span><span class="score-text">22.1%</span><span style="color:#555;font-size:.75rem"> (-2.1%)</span></td>
+      <td><span class="odds">66.0</span></td>
+      <td>21.9倍</td>
+      <td class="ev-plus-high">+385%</td>
     </tr>
     <tr class="">
-      <td>18</td>
+      <td><span class="rank-badge r">18</span></td>
       <td>-</td>
-      <td>バトルクライ</td>
-      <td>原</td>
+      <td><span class="horse-name">バトルクライ</span></td>
+      <td><span class="jockey">原</span></td>
       <td>牡7</td>
       <td>58.0kg</td>
-      <td><span class="score-bar" style="width:15px"></span>12.2%<span style="color:#555;font-size:.75rem"> (-9.9%)</span></td>
-      <td>143.9</td>
-      <td>48.1倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+485%</td>
+      <td><span class="score-bar" style="width:15px"></span><span class="score-text">12.2%</span><span style="color:#555;font-size:.75rem"> (-9.9%)</span></td>
+      <td><span class="odds">142.4</span></td>
+      <td>47.3倍</td>
+      <td class="ev-plus-high">+476%</td>
     </tr>
     <tr class="">
-      <td>19</td>
+      <td><span class="rank-badge r">19</span></td>
       <td>-</td>
-      <td>リビアングラス</td>
-      <td></td>
+      <td><span class="horse-name">リビアングラス</span></td>
+      <td><span class="jockey"></span></td>
       <td>牡6</td>
       <td>58.0kg</td>
-      <td><span class="score-bar" style="width:3px"></span>2.6%<span style="color:#555;font-size:.75rem"> (-9.5%)</span></td>
-      <td>200.8</td>
-      <td>67.1倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+76%</td>
+      <td><span class="score-bar" style="width:3px"></span><span class="score-text">2.6%</span><span style="color:#555;font-size:.75rem"> (-9.5%)</span></td>
+      <td><span class="odds">198.6</span></td>
+      <td>66.0倍</td>
+      <td class="ev-plus-high">+73%</td>
     </tr></table>
 <div class="bets">
   <div class="bet">
     <div class="bet-type">複勝</div>
     <div class="bet-horses">ダブルハートボンド → ウィルソンテソーロ → シルバーレシオ → ムルソー</div>
-    <div class="bet-reason">ダブルハートボンド EV+42% / ウィルソンテソーロ EV+124% / シルバーレシオ EV+182% / ムルソー EV+185%</div>
+    <div class="bet-reason">ダブルハートボンド EV+41% / ウィルソンテソーロ EV+120% / シルバーレシオ EV+177% / ムルソー EV+181%</div>
   </div>
   <div class="bet">
     <div class="bet-type">馬連</div>
@@ -815,7 +890,7 @@ h1{font-size:1.6rem;color:#f0c040;margin-bottom:24px;border-bottom:2px solid #33
   <div class="bet">
     <div class="bet-type">ワイド</div>
     <div class="bet-horses">ミッキーファイト → シルバーレシオ</div>
-    <div class="bet-reason">本命×穴馬 シルバーレシオ EV+182%</div>
+    <div class="bet-reason">本命×穴馬 シルバーレシオ EV+177%</div>
   </div>
   <div class="bet">
     <div class="bet-type">3連複</div>
@@ -842,308 +917,303 @@ h1{font-size:1.6rem;color:#f0c040;margin-bottom:24px;border-bottom:2px solid #33
       <th>複勝確率</th><th>単勝オッズ</th><th>推定複勝</th><th>期待値</th>
     </tr>
     <tr class="rank-1">
-      <td>1</td>
+      <td><span class="rank-badge r1">1</span></td>
       <td>-</td>
-      <td>ジーティーマイカ</td>
-      <td>松山</td>
+      <td><span class="horse-name">ジーティーマイカ</span></td>
+      <td><span class="jockey">松山</span></td>
       <td>牝2</td>
       <td>55.0kg</td>
-      <td><span class="score-bar" style="width:120px"></span>88.5%</td>
-      <td>2.3</td>
+      <td><span class="score-bar" style="width:120px"></span><span class="score-text">88.5%</span></td>
+      <td><span class="odds">2.3</span></td>
       <td>1.0倍</td>
-      <td style="color:#888;font-weight:bold">-11%</td>
+      <td class="ev-neutral">-11%</td>
     </tr>
     <tr class="rank-2">
-      <td>2</td>
+      <td><span class="rank-badge r2">2</span></td>
       <td>-</td>
-      <td>シルバーウィル</td>
-      <td>浜中</td>
+      <td><span class="horse-name">プルヴィナル</span></td>
+      <td><span class="jockey">ルメール</span></td>
       <td>牝2</td>
       <td>55.0kg</td>
-      <td><span class="score-bar" style="width:77px"></span>57.0%<span style="color:#555;font-size:.75rem"> (-31.6%)</span></td>
-      <td>17.7</td>
-      <td>5.5倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+215%</td>
+      <td><span class="score-bar" style="width:75px"></span><span class="score-text">55.4%</span><span style="color:#555;font-size:.75rem"> (-33.1%)</span></td>
+      <td><span class="odds">4.1</span></td>
+      <td>1.3倍</td>
+      <td class="ev-neutral">-29%</td>
     </tr>
     <tr class="rank-3">
-      <td>3</td>
+      <td><span class="rank-badge r3">3</span></td>
       <td>-</td>
-      <td>プルヴィナル</td>
-      <td>ルメール</td>
+      <td><span class="horse-name">シルバーウィル</span></td>
+      <td><span class="jockey">浜中</span></td>
       <td>牝2</td>
       <td>55.0kg</td>
-      <td><span class="score-bar" style="width:75px"></span>55.4%<span style="color:#555;font-size:.75rem"> (-1.5%)</span></td>
-      <td>4.1</td>
-      <td>1.3倍</td>
-      <td style="color:#888;font-weight:bold">-29%</td>
+      <td><span class="score-bar" style="width:71px"></span><span class="score-text">53.1%</span><span style="color:#555;font-size:.75rem"> (-2.3%)</span></td>
+      <td><span class="odds">18.5</span></td>
+      <td>5.8倍</td>
+      <td class="ev-plus-high">+206%</td>
     </tr>
     <tr class="">
-      <td>4</td>
+      <td><span class="rank-badge r">4</span></td>
       <td>-</td>
-      <td>リサナウト</td>
-      <td></td>
+      <td><span class="horse-name">リサナウト</span></td>
+      <td><span class="jockey"></span></td>
       <td>牝2</td>
       <td>55.0kg</td>
-      <td><span class="score-bar" style="width:69px"></span>51.0%<span style="color:#555;font-size:.75rem"> (-4.4%)</span></td>
-      <td>19.5</td>
-      <td>6.1倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+210%</td>
+      <td><span class="score-bar" style="width:69px"></span><span class="score-text">51.0%</span><span style="color:#555;font-size:.75rem"> (-2.1%)</span></td>
+      <td><span class="odds">20.1</span></td>
+      <td>6.3倍</td>
+      <td class="ev-plus-high">+219%</td>
     </tr>
     <tr class="">
-      <td>5</td>
+      <td><span class="rank-badge r">5</span></td>
       <td>-</td>
-      <td>ルークウォーム</td>
-      <td>津村</td>
+      <td><span class="horse-name">ルークウォーム</span></td>
+      <td><span class="jockey">津村</span></td>
       <td>牝2</td>
       <td>55.0kg</td>
-      <td><span class="score-bar" style="width:64px"></span>47.7%<span style="color:#555;font-size:.75rem"> (-3.3%)</span></td>
-      <td>20.5</td>
+      <td><span class="score-bar" style="width:64px"></span><span class="score-text">47.9%</span><span style="color:#555;font-size:.75rem"> (-3.1%)</span></td>
+      <td><span class="odds">20.4</span></td>
       <td>6.4倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+205%</td>
+      <td class="ev-plus-high">+204%</td>
     </tr>
     <tr class="">
-      <td>6</td>
+      <td><span class="rank-badge r">6</span></td>
       <td>-</td>
-      <td>シティオブドリーム</td>
-      <td>横山典</td>
+      <td><span class="horse-name">シティオブドリーム</span></td>
+      <td><span class="jockey">横山典</span></td>
       <td>牝2</td>
       <td>55.0kg</td>
-      <td><span class="score-bar" style="width:64px"></span>47.6%<span style="color:#555;font-size:.75rem"> (-0.2%)</span></td>
-      <td>16.3</td>
-      <td>5.1倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+142%</td>
+      <td><span class="score-bar" style="width:64px"></span><span class="score-text">47.6%</span><span style="color:#555;font-size:.75rem"> (-0.2%)</span></td>
+      <td><span class="odds">16.2</span></td>
+      <td>5.0倍</td>
+      <td class="ev-plus-high">+140%</td>
     </tr>
     <tr class="">
-      <td>7</td>
+      <td><span class="rank-badge r">7</span></td>
       <td>-</td>
-      <td>ラムラベイ</td>
-      <td></td>
+      <td><span class="horse-name">ラムラベイ</span></td>
+      <td><span class="jockey"></span></td>
       <td>牝2</td>
       <td>55.0kg</td>
-      <td><span class="score-bar" style="width:59px"></span>44.2%<span style="color:#555;font-size:.75rem"> (-3.4%)</span></td>
-      <td>43.2</td>
-      <td>13.5倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+496%</td>
+      <td><span class="score-bar" style="width:59px"></span><span class="score-text">44.2%</span><span style="color:#555;font-size:.75rem"> (-3.4%)</span></td>
+      <td><span class="odds">43.1</span></td>
+      <td>13.4倍</td>
+      <td class="ev-plus-high">+493%</td>
     </tr>
     <tr class="">
-      <td>8</td>
+      <td><span class="rank-badge r">8</span></td>
       <td>-</td>
-      <td>ビップヴィーナス</td>
-      <td>西村淳</td>
+      <td><span class="horse-name">ビップヴィーナス</span></td>
+      <td><span class="jockey">西村淳</span></td>
       <td>牝2</td>
       <td>55.0kg</td>
-      <td><span class="score-bar" style="width:58px"></span>43.0%<span style="color:#555;font-size:.75rem"> (-1.2%)</span></td>
-      <td>31.8</td>
+      <td><span class="score-bar" style="width:58px"></span><span class="score-text">43.1%</span><span style="color:#555;font-size:.75rem"> (-1.1%)</span></td>
+      <td><span class="odds">31.7</span></td>
       <td>9.9倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+327%</td>
+      <td class="ev-plus-high">+325%</td>
     </tr>
     <tr class="">
-      <td>9</td>
+      <td><span class="rank-badge r">9</span></td>
       <td>-</td>
-      <td>ワンダフルワールド</td>
-      <td>斎藤新</td>
+      <td><span class="horse-name">ワンダフルワールド</span></td>
+      <td><span class="jockey">斎藤新</span></td>
       <td>牝2</td>
       <td>55.0kg</td>
-      <td><span class="score-bar" style="width:50px"></span>37.3%<span style="color:#555;font-size:.75rem"> (-5.8%)</span></td>
-      <td>28.9</td>
+      <td><span class="score-bar" style="width:51px"></span><span class="score-text">37.7%</span><span style="color:#555;font-size:.75rem"> (-5.3%)</span></td>
+      <td><span class="odds">28.8</span></td>
       <td>9.0倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+236%</td>
+      <td class="ev-plus-high">+238%</td>
     </tr>
     <tr class="">
-      <td>10</td>
+      <td><span class="rank-badge r">10</span></td>
       <td>-</td>
-      <td>タンタフェリチア</td>
-      <td>吉村</td>
+      <td><span class="horse-name">タンタフェリチア</span></td>
+      <td><span class="jockey">吉村</span></td>
       <td>牝2</td>
       <td>55.0kg</td>
-      <td><span class="score-bar" style="width:37px"></span>27.8%<span style="color:#555;font-size:.75rem"> (-9.5%)</span></td>
-      <td>51.6</td>
-      <td>16.1倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+347%</td>
+      <td><span class="score-bar" style="width:37px"></span><span class="score-text">27.8%</span><span style="color:#555;font-size:.75rem"> (-9.9%)</span></td>
+      <td><span class="odds">51.4</span></td>
+      <td>16.0倍</td>
+      <td class="ev-plus-high">+345%</td>
     </tr>
     <tr class="">
-      <td>11</td>
+      <td><span class="rank-badge r">11</span></td>
       <td>-</td>
-      <td>イモージェン</td>
-      <td>北村友</td>
+      <td><span class="horse-name">イモージェン</span></td>
+      <td><span class="jockey">北村友</span></td>
       <td>牝2</td>
       <td>55.0kg</td>
-      <td><span class="score-bar" style="width:35px"></span>26.5%<span style="color:#555;font-size:.75rem"> (-1.3%)</span></td>
-      <td>30.7</td>
-      <td>9.6倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+153%</td>
+      <td><span class="score-bar" style="width:35px"></span><span class="score-text">26.5%</span><span style="color:#555;font-size:.75rem"> (-1.3%)</span></td>
+      <td><span class="odds">30.6</span></td>
+      <td>9.5倍</td>
+      <td class="ev-plus-high">+152%</td>
     </tr>
     <tr class="">
-      <td>12</td>
+      <td><span class="rank-badge r">12</span></td>
       <td>-</td>
-      <td>レイクイーン</td>
-      <td></td>
+      <td><span class="horse-name">レイクイーン</span></td>
+      <td><span class="jockey"></span></td>
       <td>牝2</td>
       <td>55.0kg</td>
-      <td><span class="score-bar" style="width:34px"></span>25.6%<span style="color:#555;font-size:.75rem"> (-0.9%)</span></td>
-      <td>55.8</td>
-      <td>17.4倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+346%</td>
-    </tr>
-    <tr class="">
-      <td>13</td>
-      <td>-</td>
-      <td>フェリチタ</td>
-      <td></td>
-      <td>牝2</td>
-      <td>55.0kg</td>
-      <td><span class="score-bar" style="width:33px"></span>24.9%<span style="color:#555;font-size:.75rem"> (-0.7%)</span></td>
-      <td>25.5</td>
-      <td>8.0倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+98%</td>
-    </tr>
-    <tr class="">
-      <td>14</td>
-      <td>-</td>
-      <td>セーニョレガーレ</td>
-      <td></td>
-      <td>牝2</td>
-      <td>55.0kg</td>
-      <td><span class="score-bar" style="width:33px"></span>24.7%<span style="color:#555;font-size:.75rem"> (-0.2%)</span></td>
-      <td>55.6</td>
+      <td><span class="score-bar" style="width:34px"></span><span class="score-text">25.6%</span><span style="color:#555;font-size:.75rem"> (-0.9%)</span></td>
+      <td><span class="odds">55.6</span></td>
       <td>17.3倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+329%</td>
+      <td class="ev-plus-high">+343%</td>
     </tr>
     <tr class="">
-      <td>15</td>
+      <td><span class="rank-badge r">13</span></td>
       <td>-</td>
-      <td>ティアラード</td>
-      <td></td>
+      <td><span class="horse-name">フェリチタ</span></td>
+      <td><span class="jockey"></span></td>
       <td>牝2</td>
       <td>55.0kg</td>
-      <td><span class="score-bar" style="width:30px"></span>22.3%<span style="color:#555;font-size:.75rem"> (-2.4%)</span></td>
-      <td>59.9</td>
-      <td>18.7倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+317%</td>
+      <td><span class="score-bar" style="width:33px"></span><span class="score-text">24.9%</span><span style="color:#555;font-size:.75rem"> (-0.7%)</span></td>
+      <td><span class="odds">25.4</span></td>
+      <td>7.9倍</td>
+      <td class="ev-plus-high">+97%</td>
     </tr>
     <tr class="">
-      <td>16</td>
+      <td><span class="rank-badge r">14</span></td>
       <td>-</td>
-      <td>ラプチュラス</td>
-      <td></td>
+      <td><span class="horse-name">セーニョレガーレ</span></td>
+      <td><span class="jockey"></span></td>
       <td>牝2</td>
       <td>55.0kg</td>
-      <td><span class="score-bar" style="width:26px"></span>19.9%<span style="color:#555;font-size:.75rem"> (-2.4%)</span></td>
-      <td>66.1</td>
-      <td>20.6倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+310%</td>
+      <td><span class="score-bar" style="width:33px"></span><span class="score-text">24.7%</span><span style="color:#555;font-size:.75rem"> (-0.2%)</span></td>
+      <td><span class="odds">55.5</span></td>
+      <td>17.3倍</td>
+      <td class="ev-plus-high">+327%</td>
     </tr>
     <tr class="">
-      <td>17</td>
+      <td><span class="rank-badge r">15</span></td>
       <td>-</td>
-      <td>プリンキピッサ</td>
-      <td></td>
+      <td><span class="horse-name">ティアラード</span></td>
+      <td><span class="jockey"></span></td>
       <td>牝2</td>
       <td>55.0kg</td>
-      <td><span class="score-bar" style="width:26px"></span>19.6%<span style="color:#555;font-size:.75rem"> (-0.3%)</span></td>
-      <td>101.1</td>
-      <td>31.5倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+517%</td>
+      <td><span class="score-bar" style="width:30px"></span><span class="score-text">22.3%</span><span style="color:#555;font-size:.75rem"> (-2.4%)</span></td>
+      <td><span class="odds">59.7</span></td>
+      <td>18.6倍</td>
+      <td class="ev-plus-high">+315%</td>
     </tr>
     <tr class="">
-      <td>18</td>
+      <td><span class="rank-badge r">16</span></td>
       <td>-</td>
-      <td>ローズサルーテ</td>
-      <td>小林美</td>
+      <td><span class="horse-name">ラプチュラス</span></td>
+      <td><span class="jockey"></span></td>
       <td>牝2</td>
       <td>55.0kg</td>
-      <td><span class="score-bar" style="width:23px"></span>17.2%<span style="color:#555;font-size:.75rem"> (-2.4%)</span></td>
-      <td>46.2</td>
+      <td><span class="score-bar" style="width:26px"></span><span class="score-text">19.9%</span><span style="color:#555;font-size:.75rem"> (-2.4%)</span></td>
+      <td><span class="odds">65.9</span></td>
+      <td>20.5倍</td>
+      <td class="ev-plus-high">+308%</td>
+    </tr>
+    <tr class="">
+      <td><span class="rank-badge r">17</span></td>
+      <td>-</td>
+      <td><span class="horse-name">プリンキピッサ</span></td>
+      <td><span class="jockey"></span></td>
+      <td>牝2</td>
+      <td>55.0kg</td>
+      <td><span class="score-bar" style="width:26px"></span><span class="score-text">19.6%</span><span style="color:#555;font-size:.75rem"> (-0.3%)</span></td>
+      <td><span class="odds">100.8</span></td>
+      <td>31.4倍</td>
+      <td class="ev-plus-high">+514%</td>
+    </tr>
+    <tr class="">
+      <td><span class="rank-badge r">18</span></td>
+      <td>-</td>
+      <td><span class="horse-name">ローズサルーテ</span></td>
+      <td><span class="jockey">小林美</span></td>
+      <td>牝2</td>
+      <td>55.0kg</td>
+      <td><span class="score-bar" style="width:23px"></span><span class="score-text">17.2%</span><span style="color:#555;font-size:.75rem"> (-2.4%)</span></td>
+      <td><span class="odds">46.1</span></td>
       <td>14.4倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+148%</td>
+      <td class="ev-plus-high">+147%</td>
     </tr>
     <tr class="">
-      <td>19</td>
+      <td><span class="rank-badge r">19</span></td>
       <td>-</td>
-      <td>ルージュセレーノ</td>
-      <td></td>
+      <td><span class="horse-name">ルージュセレーノ</span></td>
+      <td><span class="jockey"></span></td>
       <td>牝2</td>
       <td>55.0kg</td>
-      <td><span class="score-bar" style="width:20px"></span>15.2%<span style="color:#555;font-size:.75rem"> (-2.0%)</span></td>
-      <td>72.6</td>
-      <td>22.6倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+243%</td>
+      <td><span class="score-bar" style="width:20px"></span><span class="score-text">15.0%</span><span style="color:#555;font-size:.75rem"> (-2.1%)</span></td>
+      <td><span class="odds">72.3</span></td>
+      <td>22.5倍</td>
+      <td class="ev-plus-high">+239%</td>
     </tr>
     <tr class="">
-      <td>20</td>
+      <td><span class="rank-badge r">20</span></td>
       <td>-</td>
-      <td>テンタシオン</td>
-      <td>田山</td>
+      <td><span class="horse-name">テンタシオン</span></td>
+      <td><span class="jockey">田山</span></td>
       <td>牝2</td>
       <td>55.0kg</td>
-      <td><span class="score-bar" style="width:19px"></span>14.7%<span style="color:#555;font-size:.75rem"> (-0.5%)</span></td>
-      <td>66.9</td>
-      <td>20.9倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+207%</td>
+      <td><span class="score-bar" style="width:19px"></span><span class="score-text">14.7%</span><span style="color:#555;font-size:.75rem"> (-0.4%)</span></td>
+      <td><span class="odds">66.6</span></td>
+      <td>20.7倍</td>
+      <td class="ev-plus-high">+205%</td>
     </tr>
     <tr class="">
-      <td>21</td>
+      <td><span class="rank-badge r">21</span></td>
       <td>-</td>
-      <td>サルーミアモール</td>
-      <td></td>
+      <td><span class="horse-name">サルーミアモール</span></td>
+      <td><span class="jockey"></span></td>
       <td>牝2</td>
       <td>55.0kg</td>
-      <td><span class="score-bar" style="width:14px"></span>11.0%<span style="color:#555;font-size:.75rem"> (-3.7%)</span></td>
-      <td>119.5</td>
-      <td>37.3倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+311%</td>
+      <td><span class="score-bar" style="width:14px"></span><span class="score-text">11.0%</span><span style="color:#555;font-size:.75rem"> (-3.7%)</span></td>
+      <td><span class="odds">119.1</span></td>
+      <td>37.1倍</td>
+      <td class="ev-plus-high">+309%</td>
     </tr>
     <tr class="">
-      <td>22</td>
+      <td><span class="rank-badge r">22</span></td>
       <td>-</td>
-      <td>ルミナレーヌ</td>
-      <td></td>
+      <td><span class="horse-name">ルミナレーヌ</span></td>
+      <td><span class="jockey"></span></td>
       <td>牝2</td>
       <td>55.0kg</td>
-      <td><span class="score-bar" style="width:14px"></span>10.4%<span style="color:#555;font-size:.75rem"> (-0.6%)</span></td>
-      <td>86.5</td>
-      <td>27.0倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+181%</td>
+      <td><span class="score-bar" style="width:14px"></span><span class="score-text">10.4%</span><span style="color:#555;font-size:.75rem"> (-0.6%)</span></td>
+      <td><span class="odds">86.2</span></td>
+      <td>26.8倍</td>
+      <td class="ev-plus-high">+180%</td>
     </tr>
     <tr class="">
-      <td>23</td>
+      <td><span class="rank-badge r">23</span></td>
       <td>-</td>
-      <td>タプティ</td>
-      <td>小沢</td>
+      <td><span class="horse-name">タプティ</span></td>
+      <td><span class="jockey">小沢</span></td>
       <td>牝2</td>
       <td>55.0kg</td>
-      <td><span class="score-bar" style="width:8px"></span>6.3%<span style="color:#555;font-size:.75rem"> (-4.1%)</span></td>
-      <td>77.4</td>
-      <td>24.1倍</td>
-      <td style="color:#4fc3f7;font-weight:bold">+52%</td>
+      <td><span class="score-bar" style="width:8px"></span><span class="score-text">6.3%</span><span style="color:#555;font-size:.75rem"> (-4.1%)</span></td>
+      <td><span class="odds">77.1</span></td>
+      <td>24.0倍</td>
+      <td class="ev-plus-high">+51%</td>
     </tr>
     <tr class="">
-      <td>24</td>
+      <td><span class="rank-badge r">24</span></td>
       <td>-</td>
-      <td>コスモハナミズキ</td>
-      <td>佐々木</td>
+      <td><span class="horse-name">コスモハナミズキ</span></td>
+      <td><span class="jockey">佐々木</span></td>
       <td>牝2</td>
       <td>55.0kg</td>
-      <td><span class="score-bar" style="width:4px"></span>3.0%<span style="color:#555;font-size:.75rem"> (-3.3%)</span></td>
-      <td>99.6</td>
-      <td>31.1倍</td>
-      <td style="color:#888;font-weight:bold">-7%</td>
+      <td><span class="score-bar" style="width:4px"></span><span class="score-text">3.0%</span><span style="color:#555;font-size:.75rem"> (-3.3%)</span></td>
+      <td><span class="odds">99.3</span></td>
+      <td>30.9倍</td>
+      <td class="ev-neutral">-7%</td>
     </tr></table>
 <div class="bets">
   <div class="bet">
     <div class="bet-type">複勝</div>
     <div class="bet-horses">シルバーウィル → リサナウト → ルークウォーム → シティオブドリーム</div>
-    <div class="bet-reason">シルバーウィル EV+215% / リサナウト EV+210% / ルークウォーム EV+205% / シティオブドリーム EV+142%</div>
+    <div class="bet-reason">シルバーウィル EV+206% / リサナウト EV+219% / ルークウォーム EV+204% / シティオブドリーム EV+140%</div>
   </div>
   <div class="bet">
     <div class="bet-type">ワイド</div>
     <div class="bet-horses">ジーティーマイカ → シルバーウィル</div>
-    <div class="bet-reason">本命×穴馬 シルバーウィル EV+215%</div>
-  </div>
-  <div class="bet">
-    <div class="bet-type">3連複</div>
-    <div class="bet-horses">ジーティーマイカ → シルバーウィル → プルヴィナル → リサナウト</div>
-    <div class="bet-reason">top4 BOX 4通り 4-5位差=0.04</div>
+    <div class="bet-reason">本命×穴馬 シルバーウィル EV+206%</div>
   </div>
 </div>
-</div><div class="updated">生成日時: 2026-12-01 02:07</div></body></html>
+</div><div class="updated">生成日時: 2026-12-01 02:32</div></body></html>
